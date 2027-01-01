@@ -1,0 +1,109 @@
+---
+// src/components/Footer.astro
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <h3>SPIREALM</h3>
+      <p>
+        Enabling health organizations to overcome challenges by delivering impactful,
+        sustainable, and expert-driven solutions.
+      </p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about">About & Values</a></li>
+        <li><a href="/services">Services</a></li>
+        <li><a href="/contact">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact Details</h4>
+      <ul class="contact-list">
+        <li>Buruburu Square Block 2, opposite Buruburu Police Station</li>
+        <li><a href="tel:0727086937">0727086937</a> | <a href="tel:0114798124">0114798124</a></li>
+        <li><a href="mailto:info@spirealm.co.ke">info@spirealm.co.ke</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container">
+      <p>Copyright © {year} Spirealm — Health System Solutions</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background-color: var(--bg-midnight);
+    color: var(--text-cream);
+    padding-top: 4rem;
+    border-top: 1px solid var(--border-light);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1.2fr;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .footer-brand h3 {
+    letter-spacing: 0.08em;
+    font-size: 1.25rem;
+    margin-bottom: 0.85rem;
+    color: var(--text-cream);
+  }
+
+  .footer-brand p {
+    color: var(--text-cream-muted);
+    font-size: 0.92rem;
+    max-width: 38ch;
+  }
+
+  .footer-col h4 {
+    font-size: 0.95rem;
+    color: #e4b084;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .footer-col li,
+  .footer-col a {
+    font-size: 0.92rem;
+    color: var(--text-cream-muted);
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover {
+    color: var(--text-cream);
+  }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border-light);
+    padding: 1.25rem 0;
+    font-size: 0.85rem;
+    color: var(--text-cream-muted);
+    text-align: center;
+  }
+
+  @media (max-width: 860px) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

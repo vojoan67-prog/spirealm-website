@@ -1,0 +1,283 @@
+---
+// src/components/HeroDashboard.astro
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <!-- Left Column: Core Headline & CTAs -->
+    <div class="hero-copy">
+      <span class="eyebrow">Healthcare Consultancy & Health System Solutions</span>
+      <h1>Transforming healthcare systems with clarity and precision.</h1>
+      <p class="hero-lead">
+        Enabling health organizations to overcome complex operational challenges by
+        delivering impactful, sustainable, and expert-driven solutions across East Africa.
+      </p>
+      <div class="hero-actions">
+        <a href="/contact" class="btn btn-primary">Request Consultation</a>
+        <a href="/about" class="btn btn-outline-light">Our Mission & Values</a>
+      </div>
+    </div>
+
+    <!-- Right Column: Interactive Service Switcher Card -->
+    <div class="dashboard-card" aria-label="Service Explorer">
+      <div class="dash-header">
+        <span class="dash-title">Solution Explorer</span>
+        <span class="dash-status">Live Focus Areas</span>
+      </div>
+
+      <div class="dash-tabs" role="tablist">
+        <button class="dash-tab active" data-tab="governance" role="tab" aria-selected="true">
+          Clinical Governance
+        </button>
+        <button class="dash-tab" data-tab="audits" role="tab" aria-selected="false">
+          Healthcare Audits
+        </button>
+        <button class="dash-tab" data-tab="training" role="tab" aria-selected="false">
+          Hospital Training
+        </button>
+        <button class="dash-tab" data-tab="infrastructure" role="tab" aria-selected="false">
+          Surgery & Infrastructure
+        </button>
+      </div>
+
+      <div class="dash-body" id="dash-body">
+        <span class="dash-tag" id="dash-tag">Quality & Accountability</span>
+        <h3 id="dash-heading">Clinical Governance Frameworks</h3>
+        <p id="dash-desc">
+          Building systems through which health organizations remain accountable for
+          continuously improving service quality and safeguarding patient care standards.
+        </p>
+        <ul class="dash-list" id="dash-list">
+          <li>Quality assurance & clinical accountability structures</li>
+          <li>Standard operating procedures (SOPs) & compliance reviews</li>
+          <li>Continuous improvement reporting for leadership</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const serviceData = {
+    governance: {
+      tag: 'Quality & Accountability',
+      heading: 'Clinical Governance Frameworks',
+      desc: 'Building systems through which health organizations remain accountable for continuously improving service quality and safeguarding patient care standards.',
+      points: [
+        'Quality assurance & clinical accountability structures',
+        'Standard operating procedures (SOPs) & compliance reviews',
+        'Continuous improvement reporting for leadership',
+      ],
+    },
+    audits: {
+      tag: 'Compliance & Risk',
+      heading: 'Healthcare Audits & Assessments',
+      desc: 'Structured planning, execution, and follow-up audits designed to assess regulatory compliance, spot operational gaps, and elevate patient safety.',
+      points: [
+        'End-to-end regulatory & compliance audits',
+        'Gap analysis with prioritized corrective action plans',
+        'Post-audit follow-up and executive briefings',
+      ],
+    },
+    training: {
+      tag: 'Capacity Building',
+      heading: 'Hospital Staff Training',
+      desc: 'Equipping clinical and administrative teams to keep pace with evolving patient care standards, medical workflows, and biotechnology advances.',
+      points: [
+        'Customized workshops for clinical & support staff',
+        'Ongoing competency & workflow refreshers',
+        'Practical onboarding for new hospital systems',
+      ],
+    },
+    infrastructure: {
+      tag: 'Expansion & Implementation',
+      heading: 'Minimal Invasive Surgery & Built Infrastructure',
+      desc: 'Implementing specialized services such as laparoscopy and hysteroscopy alongside collaborative feasibility studies for health facility projects.',
+      points: [
+        'Laparoscopy & hysteroscopy service implementation',
+        'Multi-disciplinary infrastructure feasibility studies',
+        'Sustainable project scoping & operational readiness',
+      ],
+    },
+  };
+
+  const tabs = document.querySelectorAll('.dash-tab');
+  const tagEl = document.getElementById('dash-tag');
+  const headingEl = document.getElementById('dash-heading');
+  const descEl = document.getElementById('dash-desc');
+  const listEl = document.getElementById('dash-list');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+
+      const key = tab.getAttribute('data-tab');
+      const data = serviceData[key];
+      if (!data) return;
+
+      tagEl.textContent = data.tag;
+      headingEl.textContent = data.heading;
+      descEl.textContent = data.desc;
+      listEl.innerHTML = data.points.map((p) => `<li>${p}</li>`).join('');
+    });
+  });
+</script>
+
+<style>
+  .hero {
+    background: linear-gradient(155deg, var(--bg-midnight) 0%, #16293d 65%, #2a211b 100%);
+    color: var(--text-cream);
+    padding: 5.5rem 0 6rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 1fr;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-terracotta);
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 4.2vw, 3.25rem);
+    margin-bottom: 1.25rem;
+    color: var(--text-cream);
+  }
+
+  .hero-lead {
+    color: var(--text-cream-muted);
+    font-size: 1.08rem;
+    max-width: 52ch;
+    margin-bottom: 2rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+
+  .dashboard-card {
+    background-color: var(--bg-midnight-soft);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.28);
+  }
+
+  .dash-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 1rem;
+  }
+
+  .dash-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+
+  .dash-status {
+    font-size: 0.75rem;
+    padding: 0.22rem 0.65rem;
+    border-radius: 999px;
+    background: rgba(194, 125, 72, 0.18);
+    color: #f0b889;
+    border: 1px solid rgba(194, 125, 72, 0.35);
+  }
+
+  .dash-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .dash-tab {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-light);
+    color: var(--text-cream-muted);
+    padding: 0.45rem 0.85rem;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .dash-tab:hover {
+    color: var(--text-cream);
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  .dash-tab.active {
+    background-color: var(--accent-terracotta);
+    border-color: var(--accent-terracotta);
+    color: #ffffff;
+  }
+
+  .dash-tag {
+    display: inline-block;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #e4b084;
+    margin-bottom: 0.45rem;
+  }
+
+  .dash-body h3 {
+    font-size: 1.32rem;
+    margin-bottom: 0.65rem;
+    color: var(--text-cream);
+  }
+
+  .dash-body p {
+    font-size: 0.94rem;
+    color: var(--text-cream-muted);
+    margin-bottom: 1rem;
+  }
+
+  .dash-list {
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .dash-list li {
+    font-size: 0.88rem;
+    color: var(--text-cream);
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  .dash-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-terracotta);
+    font-weight: 700;
+  }
+
+  @media (max-width: 900px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>1

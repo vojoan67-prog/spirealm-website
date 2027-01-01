@@ -1,0 +1,35 @@
+---
+// src/components/BackButton.astro
+const { fallback = '/', label = 'Back' } = Astro.props;
+---
+
+<a
+  href={fallback}
+  class="back-link"
+  onclick={`if (window.history.length > 1) { event.preventDefault(); window.history.back(); }`}
+>
+  ← {label}
+</a>
+
+<style>
+  .back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-cream-muted);
+    margin-bottom: 1.25rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: 6px;
+    border: 1px solid var(--border-light);
+    background: rgba(255, 255, 255, 0.06);
+    transition: all 0.2s ease;
+  }
+
+  .back-link:hover {
+    color: var(--bg-midnight);
+    background: var(--accent-terracotta);
+    border-color: var(--accent-terracotta);
+  }
+</style>

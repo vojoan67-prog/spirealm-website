@@ -1,0 +1,187 @@
+---
+// src/pages/services.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackButton from '../components/BackButton.astro';
+
+const pillars = [
+  {
+    tag: 'Access To Services',
+    title: 'Minimal Invasive Surgery Implementation',
+    desc: 'Supporting health facilities in introducing and scaling specialized procedures such as laparoscopy and hysteroscopy.',
+    deliverables: [
+      'Service readiness & workflow mapping',
+      'Equipment & clinical team coordination',
+      'Quality protocols for surgical rollout',
+    ],
+  },
+  {
+    tag: 'Built Infrastructure',
+    title: 'Feasibility Studies & Facility Planning',
+    desc: 'Conducting feasibility studies in collaboration with multi-disciplinary professionals to de-risk capital investments.',
+    deliverables: [
+      'Demand & catchment assessments',
+      'Collaborative technical scoping',
+      'Phased implementation roadmaps',
+    ],
+  },
+  {
+    tag: 'Governance',
+    title: 'Clinical Governance Systems',
+    desc: 'Establishing accountability structures that help hospitals continuously improve care quality and patient safety.',
+    deliverables: [
+      'Clinical oversight frameworks',
+      'Policy alignment & SOP reviews',
+      'Board-ready quality metrics',
+    ],
+  },
+  {
+    tag: 'Compliance',
+    title: 'Healthcare Audits & Training',
+    desc: 'Structured audits paired with ongoing staff training so teams stay aligned with regulations and evolving biotechnology.',
+    deliverables: [
+      'Pre-audit gap assessments & follow-up',
+      'Targeted hospital training modules',
+      'Actionable corrective plans',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Services — Spirealm"
+  description="Explore Spirealm's healthcare consultancy services: surgical implementation, feasibility studies, clinical governance, audits, and training."
+>
+  <section class="page-hero">
+    <div class="container">
+    <BackButton fallback="/" label="Back" />
+      <span class="eyebrow">Services & Advisory</span>
+      <h1>Practical solutions for clinical and operational scale.</h1>
+      <p class="lead">
+        Each engagement is tailored to your facility's regulatory obligations, staffing
+        model, and long-term sustainability goals.
+      </p>
+    </div>
+  </section>
+
+  <section class="services-section">
+    <div class="container services-grid">
+      {pillars.map((pillar) => (
+        <article class="service-card">
+          <span class="badge">{pillar.tag}</span>
+          <h2>{pillar.title}</h2>
+          <p>{pillar.desc}</p>
+          <ul>
+            {pillar.deliverables.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+          <a href="/contact" class="btn btn-primary">Discuss This Service</a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: var(--bg-midnight);
+    color: var(--text-cream);
+    padding: 4rem 0;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .eyebrow {
+    color: var(--accent-terracotta);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.65rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
+    max-width: 24ch;
+    margin-bottom: 0.9rem;
+  }
+
+  .lead {
+    color: var(--text-cream-muted);
+    max-width: 56ch;
+    font-size: 1.04rem;
+  }
+
+  .services-section {
+    padding: 4.5rem 0;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--surface-parchment);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .badge {
+    align-self: flex-start;
+    background: var(--accent-espresso);
+    color: var(--text-cream);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+  }
+
+  .service-card h2 {
+    color: var(--bg-midnight);
+    font-size: 1.35rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .service-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1.15rem;
+  }
+
+  .service-card ul {
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+    margin-bottom: 1.75rem;
+    flex-grow: 1;
+  }
+
+  .service-card li {
+    font-size: 0.9rem;
+    color: var(--text-ink);
+    padding-left: 1.2rem;
+    position: relative;
+  }
+
+  .service-card li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent-terracotta);
+    font-weight: 700;
+  }
+
+  @media (max-width: 860px) {
+    .services-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

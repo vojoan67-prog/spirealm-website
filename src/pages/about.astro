@@ -1,0 +1,162 @@
+---
+// src/pages/about.astro
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BackButton from '../components/BackButton.astro';
+
+const values = [
+  {
+    title: 'Innovation',
+    desc: 'Encouraging creativity and adopting cutting-edge solutions to drive transformation in healthcare systems.',
+  },
+  {
+    title: 'Integrity',
+    desc: 'Upholding honesty, transparency, and accountability in all interactions and decisions.',
+  },
+  {
+    title: 'Excellence',
+    desc: 'Delivering high-quality solutions that consistently exceed client expectations.',
+  },
+  {
+    title: 'Collaboration',
+    desc: 'Building strong partnerships with stakeholders to achieve shared goals.',
+  },
+  {
+    title: 'Sustainability',
+    desc: 'Promoting practices that ensure long-term value and positive environmental, social, and economic impact.',
+  },
+  {
+    title: 'Client-focus',
+    desc: 'Prioritizing the needs and success of clients in every solution provided.',
+  },
+];
+---
+
+<BaseLayout
+  title="About & Values — Spirealm"
+  description="Learn about Spirealm's mission, leadership ethos, and the six core values guiding our healthcare consultancy."
+>
+  <section class="page-hero">
+    <div class="container">
+      <BackButton fallback="/" label="Back" />
+      <span class="eyebrow">About Spirealm</span>
+      <h1>Purpose-built advisory for resilient health systems.</h1>
+      <p class="lead">
+        Enabling health organizations to overcome challenges by delivering impactful,
+        sustainable, and expert-driven solutions.
+      </p>
+    </div>
+  </section>
+
+  <section class="about-body">
+    <div class="container">
+      <div class="mission-panel">
+        <h2>Our Mission</h2>
+        <p>
+          Spirealm partners with hospitals, clinics, and health stakeholders to strengthen
+          governance, improve regulatory readiness, train clinical and operational teams,
+          and plan sustainable facility expansion.
+        </p>
+      </div>
+
+      <div class="values-section">
+        <h2>Our Core Values</h2>
+        <div class="values-grid">
+          {values.map((item) => (
+            <article class="value-card">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .page-hero {
+    background: linear-gradient(145deg, var(--bg-midnight) 0%, var(--bg-midnight-soft) 100%);
+    color: var(--text-cream);
+    padding: 3.5rem 0 4rem;
+    border-bottom: 1px solid var(--border-light);
+  }
+
+  .eyebrow {
+    color: var(--accent-terracotta);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    display: block;
+    margin-bottom: 0.65rem;
+  }
+
+  .page-hero h1 {
+    font-size: clamp(2rem, 3.8vw, 2.8rem);
+    max-width: 24ch;
+    margin-bottom: 0.9rem;
+  }
+
+  .lead {
+    color: var(--text-cream-muted);
+    max-width: 56ch;
+    font-size: 1.04rem;
+  }
+
+  .about-body {
+    padding: 4.5rem 0;
+  }
+
+  .mission-panel {
+    background: var(--surface-parchment);
+    border: 1px solid var(--border-warm);
+    border-left: 4px solid var(--accent-espresso);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    margin-bottom: 3rem;
+    max-width: 72ch;
+  }
+
+  .mission-panel h2,
+  .values-section h2 {
+    color: var(--bg-midnight);
+    margin-bottom: 0.75rem;
+  }
+
+  .mission-panel p {
+    color: var(--text-muted);
+    font-size: 0.98rem;
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+  }
+
+  .value-card {
+    background: var(--surface-parchment);
+    border: 1px solid var(--border-warm);
+    border-top: 3px solid var(--accent-terracotta);
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+  }
+
+  .value-card h3 {
+    color: var(--accent-espresso);
+    font-size: 1.12rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .value-card p {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 860px) {
+    .values-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

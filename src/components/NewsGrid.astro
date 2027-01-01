@@ -1,0 +1,149 @@
+---
+// src/components/NewsGrid.astro
+const articles = [
+  {
+    category: 'Health',
+    title: 'Key Elements of a Successful Healthcare Audit',
+    excerpt:
+      'A successful healthcare audit requires careful planning, execution, and follow-up. It aims to assess compliance with regulations, identify areas for improvement, and safeguard patient care.',
+    href: '/services',
+  },
+  {
+    category: 'Governance',
+    title: 'Clinical Governance',
+    excerpt:
+      'Clinical governance is a system through which health organizations are accountable for continuously improving the quality of their services and upholding high care standards.',
+    href: '/services',
+  },
+  {
+    category: 'Training',
+    title: 'Importance of Training in Hospitals',
+    excerpt:
+      'The hospital industry is always evolving, from patient care to biotechnology. Continuous training equips teams to adapt and sustain high performance.',
+    href: '/services',
+  },
+];
+---
+
+<section class="news-section">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <span class="section-eyebrow">Insights & Updates</span>
+        <h2>Latest News and Research</h2>
+      </div>
+      <a href="/services" class="text-link">Explore our services →</a>
+    </div>
+
+    <div class="news-grid">
+      {articles.map((item) => (
+        <article class="news-card">
+          <span class="category-badge">{item.category}</span>
+          <h3>{item.title}</h3>
+          <p>{item.excerpt}</p>
+          <a href={item.href} class="read-more">Read more →</a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .news-section {
+    padding: 5.5rem 0;
+    background-color: var(--bg-sandstone);
+  }
+
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .section-eyebrow {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: var(--accent-bronze);
+    display: block;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-header h2 {
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    color: var(--bg-midnight);
+  }
+
+  .text-link {
+    font-weight: 600;
+    color: var(--accent-espresso);
+    font-size: 0.94rem;
+  }
+
+  .text-link:hover {
+    color: var(--accent-terracotta);
+  }
+
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .news-card {
+    background-color: var(--surface-parchment);
+    border: 1px solid var(--border-warm);
+    border-radius: var(--radius-md);
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .news-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent-terracotta);
+  }
+
+  .category-badge {
+    align-self: flex-start;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    background-color: var(--accent-espresso);
+    color: var(--text-cream);
+    margin-bottom: 1rem;
+  }
+
+  .news-card h3 {
+    font-size: 1.18rem;
+    color: var(--bg-midnight);
+    margin-bottom: 0.75rem;
+  }
+
+  .news-card p {
+    font-size: 0.93rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+  }
+
+  .read-more {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--accent-terracotta);
+  }
+
+  @media (max-width: 860px) {
+    .news-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

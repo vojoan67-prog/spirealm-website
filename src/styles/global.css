@@ -1,0 +1,88 @@
+/* src/styles/global.css */
+/* src/styles/global.css */
+:root {
+  /* Primary Brand Surfaces */
+  --bg-midnight: #123832;       /* Primary Deep Forest Green */
+  --bg-midnight-soft: #1C2420;  /* Dark Accent Charcoal-Green */
+
+  /* Light Surfaces */
+  --bg-sandstone: #EAF0EA;      /* Soft Sage-White page background */
+  --surface-parchment: #FFFFFF; /* Clean card surface */
+
+  /* Brand Accents */
+  --accent-terracotta: #C99A3B; /* Warm Gold (buttons, highlights) */
+  --accent-espresso: #007991;   /* Teal Blue (badges, active links) */
+  --accent-bronze: #5C6B06;     /* Olive Green (eyebrows, sub-labels) */
+
+  /* Text */
+  --text-cream: #F6F8F6;
+  --text-cream-muted: #D3DDD5;
+  --text-ink: #1C2420;
+  --text-muted: #4A5550;
+
+  /* Borders & Radii */
+  --border-light: rgba(234, 240, 234, 0.16);
+  --border-warm: #CFD9D0;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-sandstone);
+    color: var(--text-ink);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta sans', 'Inter', sans-serif;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+.container {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.45rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+}
+.btn-primary {
+    background-color: var(--accent-terracotta);
+    color: #ffffff;
+}
+.btn-primary:hover {
+    background-color: var(--accent-terracotta-hover);
+    transform: translateY(-1px);
+}
+.btn-outline-light {
+    border-color: var(--border-light);
+    color: var(--text-cream);
+    background: rgba(255, 255, 255, 0.04);
+}
+.btn_otline-light:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
