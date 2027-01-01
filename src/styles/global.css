@@ -1,0 +1,154 @@
+/* src/styles/global.css */
+:root {
+  /* Brand Palette */
+  --purple-dark: #2e1065;     /* Navbar, footer, dark hero sections */
+  --purple-mid: #4c1d95;      /* Active pills, secondary dark surfaces */
+  --purple-card: #3b1775;     /* Elevated dark cards */
+  --sky-accent: #38bdf8;      /* Borders, links, tags, focus rings */
+  --sky-hover: #0ea5e9;
+  --yellow-cta: #facc15;      /* Primary CTAs */
+  --yellow-hover: #eab308;
+
+  /* Neutrals */
+  --canvas-light: #f5f3ff;    /* Light page/section canvas (tinted, not harsh white) */
+  --card-light: #ffffff;      /* Light cards/modals */
+  --ink-dark: #1e1b4b;        /* Primary text on light surfaces & yellow buttons */
+  --ink-muted: #475569;       /* Secondary text on light surfaces */
+  --text-light: #f8fafc;      /* Primary text on purple surfaces */
+  --text-soft: #e0e7ff;       /* Secondary text on purple surfaces */
+  --border-light: #cbd5e1;
+  --max-width: 1200px;
+
+  /* Legacy aliases mapped safely to prevent invisible text */
+  --bg-forest: var(--purple-dark);
+  --bg-pine: var(--purple-mid);
+  --bg-sandstone: var(--canvas-light);
+  --text-cream: var(--text-light);
+  --text-ink: var(--ink-dark);
+  --accent-terracotta: var(--yellow-cta);
+  --accent-terracotta-hover: var(--yellow-hover);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--canvas-light);
+  color: var(--ink-dark);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Dark chrome for header & footer */
+header,
+footer,
+.site-header,
+.site-footer {
+  background-color: var(--purple-dark);
+  color: var(--text-light);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.45rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--yellow-cta);
+  color: var(--ink-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--yellow-hover);
+  transform: translateY(-1px);
+}
+
+.btn-outline-light {
+  border-color: var(--sky-accent);
+  color: var(--text-light);
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(56, 189, 248, 0.24);
+}
+
+/* Emergency contrast lock */
+html,
+body {
+  background-color: #f5f3ff !important;
+  color: #1e1b4b !important;
+}
+
+header,
+nav,
+footer,
+.hero,
+.hero-section,
+.hero-dashboard,
+[class*="hero"] {
+  background-color: #2e1065 !important;
+  color: #f8fafc !important;
+}
+
+header a,
+nav a,
+footer a,
+.hero a,
+[class*="hero"] a {
+  color: #f8fafc !important;
+}
+
+/* Light cards & sections */
+.card,
+.news-card,
+.value-card,
+.service-card,
+section:not([class*="hero"]) {
+  color: #1e1b4b;
+}
+
+/* Keep yellow buttons readable */
+.btn-primary,
+button[type="submit"],
+.cta-yellow {
+  background-color: #facc15 !important;
+  color: #1e1b4b !important;
+}
