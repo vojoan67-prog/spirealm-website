@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /* Spirealm brand: deep green, teal, and gold from the live site and logo. */
 :root {
   --brand-green: #123832;
@@ -35,6 +36,37 @@
   --accent-terracotta-hover: var(--brand-gold-hover);
   --accent-espresso: var(--brand-green);
   --accent-bronze: var(--brand-teal);
+=======
+/* src/styles/global.css */
+:root {
+  /* Brand Palette */
+  --purple-dark: #2e1065;     /* Navbar, footer, dark hero sections */
+  --purple-mid: #4c1d95;      /* Active pills, secondary dark surfaces */
+  --purple-card: #3b1775;     /* Elevated dark cards */
+  --sky-accent: #38bdf8;      /* Borders, links, tags, focus rings */
+  --sky-hover: #0ea5e9;
+  --yellow-cta: #facc15;      /* Primary CTAs */
+  --yellow-hover: #eab308;
+
+  /* Neutrals */
+  --canvas-light: #f5f3ff;    /* Light page/section canvas (tinted, not harsh white) */
+  --card-light: #ffffff;      /* Light cards/modals */
+  --ink-dark: #1e1b4b;        /* Primary text on light surfaces & yellow buttons */
+  --ink-muted: #475569;       /* Secondary text on light surfaces */
+  --text-light: #f8fafc;      /* Primary text on purple surfaces */
+  --text-soft: #e0e7ff;       /* Secondary text on purple surfaces */
+  --border-light: #cbd5e1;
+  --max-width: 1200px;
+
+  /* Legacy aliases mapped safely to prevent invisible text */
+  --bg-forest: var(--purple-dark);
+  --bg-pine: var(--purple-mid);
+  --bg-sandstone: var(--canvas-light);
+  --text-cream: var(--text-light);
+  --text-ink: var(--ink-dark);
+  --accent-terracotta: var(--yellow-cta);
+  --accent-terracotta-hover: var(--yellow-hover);
+>>>>>>> origin/main
 }
 
 *, *::before, *::after {
@@ -45,8 +77,13 @@
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+<<<<<<< HEAD
   background-color: var(--surface-page);
   color: var(--text-ink);
+=======
+  background-color: var(--canvas-light);
+  color: var(--ink-dark);
+>>>>>>> origin/main
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -65,6 +102,7 @@ h1, h2, h3, h4 {
 .site-footer h3,
 .site-footer h4 {
   color: var(--text-cream);
+
 }
 
 a {
@@ -84,12 +122,25 @@ img {
   padding: 0 1.5rem;
 }
 
+<<<<<<< HEAD
 header,
 .navbar {
   background-color: var(--brand-green);
   color: var(--text-cream);
 }
 
+=======
+/* Dark chrome for header & footer */
+header,
+footer,
+.site-header,
+.site-footer {
+  background-color: var(--purple-dark);
+  color: var(--text-light);
+}
+
+/* Buttons */
+>>>>>>> origin/main
 .btn {
   display: inline-flex;
   align-items: center;
@@ -99,6 +150,7 @@ header,
   border-radius: 8px;
   font-weight: 600;
   font-size: 0.95rem;
+<<<<<<< HEAD
   cursor: pointer;
   transition: all 0.2s ease;
   border: 1px solid transparent;
@@ -111,10 +163,25 @@ header,
 
 .btn-primary:hover {
   background-color: var(--brand-gold-hover);
+=======
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--yellow-cta);
+  color: var(--ink-dark);
+}
+
+.btn-primary:hover {
+  background-color: var(--yellow-hover);
+>>>>>>> origin/main
   transform: translateY(-1px);
 }
 
 .btn-outline-light {
+<<<<<<< HEAD
   border-color: rgba(255, 255, 255, 0.7);
   color: #ffffff;
   background: rgba(255, 255, 255, 0.08);
@@ -133,4 +200,56 @@ header,
   display: block !important;
   visibility: visible !important;
   opacity: 1 !important;
+=======
+  border-color: var(--sky-accent);
+  color: var(--text-light);
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(56, 189, 248, 0.24);
+}
+
+/* Emergency contrast lock */
+html,
+body {
+  background-color: #f5f3ff !important;
+  color: #1e1b4b !important;
+}
+
+header,
+nav,
+footer,
+.hero,
+.hero-section,
+.hero-dashboard,
+[class*="hero"] {
+  background-color: #2e1065 !important;
+  color: #f8fafc !important;
+}
+
+header a,
+nav a,
+footer a,
+.hero a,
+[class*="hero"] a {
+  color: #f8fafc !important;
+}
+
+/* Light cards & sections */
+.card,
+.news-card,
+.value-card,
+.service-card,
+section:not([class*="hero"]) {
+  color: #1e1b4b;
+}
+
+/* Keep yellow buttons readable */
+.btn-primary,
+button[type="submit"],
+.cta-yellow {
+  background-color: #facc15 !important;
+  color: #1e1b4b !important;
+>>>>>>> origin/main
 }
