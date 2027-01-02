@@ -1,0 +1,112 @@
+---
+// src/components/TeamSection.astro
+const team = [
+  {
+    name: 'Mildred Odhiambo',
+    role: 'Team Leader',
+    photo: '/images/team/mildred.jpg',
+    bio: 'Registered nurse with a master’s in health systems management, focused on health facility infrastructure, staff training, and quality audits.',
+  },
+  {
+    name: 'Nelly Oloo',
+    role: 'Operations Manager',
+    photo: '/images/team/nelly-oloo.jpg',
+    bio: 'Leads day-to-day operations, client relationships, and procurement support across Spirealm’s health system projects.',
+  },
+  {
+    name: 'Martha Aluoch',
+    role: 'Graduate Architect and Marketing',
+    photo: '/images/team/martha-aluoch.jpg',
+    bio: 'Advises on architectural requirements, drawings, compliance, and marketing for healthcare construction projects.',
+  },
+  {
+    name: 'Irene Achieng',
+    role: 'HR and Financial Manager',
+    photo: '/images/team/irene-achieng.jpg',
+    bio: 'Oversees financial management, HR, and administration with an accounting and customer experience background.',
+  },
+];
+---
+
+<section id="team" class="team-section">
+  <div class="container">
+    <p class="eyebrow">Leadership &amp; Staff</p>
+    <h2>Our Team</h2>
+
+    <div class="team-grid">
+      {team.map((member) => (
+        <article class="team-card">
+          <img src={member.photo} alt={member.name} loading="lazy" />
+          <h3>{member.name}</h3>
+          <p class="role">{member.role}</p>
+          <p class="bio">{member.bio}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .team-section {
+    padding: 4rem 0;
+    background-color: #2e1065;
+    color: #f8fafc;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: #facc15;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    color: #f8fafc;
+    margin-bottom: 2.25rem;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .team-card {
+    background-color: #3b1775;
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 1.15rem;
+    text-align: left;
+  }
+
+  .team-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 8px;
+    margin-bottom: 0.85rem;
+  }
+
+  .team-card h3 {
+    color: #f8fafc;
+    font-size: 1.05rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .role {
+    color: #facc15;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .bio {
+    color: #e2e8f0;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+</style>

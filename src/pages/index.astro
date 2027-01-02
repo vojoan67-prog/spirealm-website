@@ -1,27 +1,14 @@
 ---
-// src/pages/index.astro
 import BaseLayout from '../layouts/BaseLayout.astro';
 import HeroDashboard from '../components/HeroDashboard.astro';
 import NewsGrid from '../components/NewsGrid.astro';
-import CollaboratorsBar from '../components/CollaboratorsBar.astro';
+import CollaboratorsSection from '../components/CollaboratorsSection.astro';
+import TeamSection from '../components/TeamSection.astro';
 ---
 
-<BaseLayout title="Spirealm — Health System Solutions">
+<BaseLayout title="Spirealm - Health System Solutions">
   <HeroDashboard />
   <NewsGrid />
-  <CollaboratorsBar />
-
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-<script>
-  if (window.netlifyIdentity) {
-    window.netlifyIdentity.on("init", (user) => {
-      if (!user) {
-        window.netlifyIdentity.on("login", () => {
-          document.location.href = "/admin/";
-        });
-      }
-    });
-  }
-</script>
+  <CollaboratorsSection />
+  <TeamSection />
 </BaseLayout>
-

@@ -1,0 +1,79 @@
+---
+// src/components/CollaboratorsSection.astro
+const collaborators = [
+  { name: 'ACE Plastic Surgery', logo: '/images/collaborators/ace-plastic-surgery.png' },
+  { name: 'Ankh', logo: '/images/collaborators/ankh-2.png' },
+  { name: 'Apple Sense', logo: '/images/collaborators/apple-sense.png' },
+  { name: 'Favour Medical Services', logo: '/images/collaborators/favour-medical-services.png' },
+  { name: 'Footstep Fertility', logo: '/images/collaborators/footstep-fertility.png' },
+  { name: 'Halisi Hospital', logo: '/images/collaborators/halisi-hospital.png' },
+  { name: 'Imara Mediplus Hospital', logo: '/images/collaborators/imara-mediplus-hospital.png' },
+  { name: 'Lions Eyesight', logo: '/images/collaborators/lions-eyesight.png' },
+  { name: 'Maple Grove', logo: '/images/collaborators/maple-grove.png' },
+  { name: 'Platinum Surgery Center', logo: '/images/collaborators/platinum-surgery-center.png' },
+  { name: 'Savannah', logo: '/images/collaborators/savannah-logo.jpg' },
+  { name: 'Trinity Care Center', logo: '/images/collaborators/trinity-care-center.png' },
+];
+---
+
+<section id="collaborators" class="collaborators-section">
+  <div class="container">
+    <p class="eyebrow">Trusted By</p>
+    <h2>Partners &amp; Collaborators</h2>
+
+    <div class="collaborators-grid">
+      {collaborators.map((item) => (
+        <div class="collaborator-card">
+          <img src={item.logo} alt={item.name} loading="lazy" />
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .collaborators-section {
+    padding: 4rem 0;
+    background-color: #f5f3ff;
+    color: #1e1b4b;
+    text-align: center;
+  }
+
+  .eyebrow {
+    color: #4c1d95;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    color: #2e1065;
+    margin-bottom: 2.25rem;
+  }
+
+  .collaborators-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1.25rem;
+    align-items: center;
+  }
+
+  .collaborator-card {
+    background-color: #ffffff;
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+  }
+
+  .collaborator-card img {
+    max-height: 54px;
+    width: auto;
+    object-fit: contain;
+  }
+</style>

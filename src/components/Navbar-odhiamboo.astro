@@ -1,0 +1,139 @@
+---
+// src/components/Navbar.astro
+const currentPath = Astro.url.pathname;
+
+const navLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'About & Values', href: '/about' },
+    { label: 'Services', href: '/services' },
+    { label: 'Contact', href: '/contact' },
+];
+---
+
+<header class="navbar">
+<div class="container nav-inner">
+<a href="/" class="brand">
+<img class="brand-mark" src="/logo.svg" alt="" width="42" height="42" />
+<div class="brand-text">
+<span class="brand-name">SPIREALM</span>
+<span class="brand-sub">Health System Solutions</span>
+</div>
+</a>
+
+<nav class="nav-links" id="nav-links" aria-label="Main Navigation">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class={currentPath === link.href ? 'nav-link active' : 'nav-link'}
+        >
+          {link.label}
+        </a>
+      ))}
+      <a href="/contact" class="btn btn-primary nav-cta">Request Consultation</a>
+    </nav>
+
+<button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+☰
+</button>
+</div>
+</header>
+
+<script>
+  // Simple mobile menu toggle
+  const toggle = document.getElementById('menu-toggle');
+  const links = document.getElementById('nav-links');
+  toggle?.addEventListener('click', () => {
+    links?.classList.toggle('open');
+  });
+</script>
+
+<style>
+.navbar {
+    background-color: var(--bg-midnight);
+    color: var(--text-cream);
+    border-bottom: 1px solid var(--border-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.brand-mark {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+.brand-text {
+    display: flex;
+    flex-direction: column;
+}
+.brand-name {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    font-size: 1.05rem;
+}.brand-sub {
+    font-size: 0.72rem;
+    color: var(--text-cream-muted);
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+}
+.nav-link {
+    font-size: 0.94rem;
+    font-weight: 500;
+    color: var(--text-cream-muted);
+    transition: color 0.2s;
+}
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text-cream);
+}
+.nav-link.active {
+    border-bottom: 2px solid var(--accent-terracotta);
+    padding-bottom: 2px;
+}
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 1px solid var(--border-light);
+    color: var(--text-cream);
+    font-size: 1.25rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+@media (max-width: 860px) {
+    .menu-toggle {
+        display: block;
+    }
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-midnight);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-light);
+    }
+    .nav-links.open {
+        display: flex;
+    }
+    .nav-cta {
+        width: 100%;
+    }
+}
+</style>
