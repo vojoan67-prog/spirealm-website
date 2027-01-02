@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Spirealm">
+  <path d="M8 46c6 7 16 11 24 11s18-4 24-11c-7 6-16 9-24 9S15 52 8 46z" fill="#3FA34D"/>
+  <path d="M8 30 32 10l24 20v22H8V30z" fill="#F5C518"/>
+  <path d="M8 30 32 10l24 20H8z" fill="#E3B10A"/>
+  <rect x="28" y="28" width="8" height="20" rx="1.5" fill="#1F6FB2"/>
+  <rect x="21" y="34" width="22" height="8" rx="1.5" fill="#1F6FB2"/>
+</svg>

@@ -1,0 +1,25 @@
+{
+  "articles": [
+    {
+      "category": "Health",
+      "title": "Key Elements of a Successful Healthcare Audit",
+      "excerpt": "A successful healthcare audit requires careful planning, execution, and follow-up. It aims to assess compliance with regulations, identify areas for improvement, and safeguard patient care.",
+      "image": "/images/news/audit.jpeg",
+      "href": "/services"
+    },
+    {
+      "category": "Governance",
+      "title": "Clinical Governance",
+      "excerpt": "Clinical governance is a system through which health organizations are accountable for continuously improving the quality of their services and upholding high care standards.",
+      "image": "/images/news/governance.jpg",
+      "href": "/services"
+    },
+    {
+      "category": "Training",
+      "title": "Importance of Training in Hospitals",
+      "excerpt": "The hospital industry is always evolving, from patient care to biotechnology. Continuous training equips teams to adapt and sustain high performance.",
+      "image": "/images/news/training.jpeg",
+      "href": "/services"
+    }
+  ]
+}
